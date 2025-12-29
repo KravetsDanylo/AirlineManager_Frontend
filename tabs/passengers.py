@@ -41,7 +41,7 @@ class PassengerTab(ttk.Frame):
             self.tree.insert("", "end", values=(p.getId(), p.getName(), p.getPassport(), p.getPhone()))
 
     def add_passenger(self):
-        d = {f: self.entries[f].get() for f in self.entries}
+        d = {f: self.entries[f].get().strip() for f in self.entries}
         try:
             new_id = self.manager.createPassenger(d["Name"], d["Passport"], d["Phone"], d["Email"], d["Address"],
                                                   d["BirthDate"])
